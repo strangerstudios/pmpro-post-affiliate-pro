@@ -53,7 +53,7 @@ function pap_login()
 		if(current_user_can("manage_options"))
 		{
 		?>
-			<p>ERROR: Can't authenticate with Post Affiliates Pro. Check that your PAP credentials are correct in the PMPro Post Affiliates Pro plugin and that the Post Affiliates Pro API is not experiencing an outage. Response from PAP: <?php echo $session->getMessage();?></p>
+			<p>ERROR: Can't authenticate with Post Affiliates Pro. Check that your PAP credentials are correct in the PMPro Post Affiliates Pro plugin and that the Post Affiliates Pro API is not experiencing an outage. Response from PAP: <?php echo esc_html( $session->getMessage() );?></p>
 		<?php
 		}
 		else
@@ -100,7 +100,7 @@ function pap_pmpro_track_sale($total, $orderid, $affiliate_code = NULL, $campaig
 		if(current_user_can("manage_options"))
 		{
 		?>
-			<p>ERROR: <?php echo $e->getMessage();?></p>
+			<p>ERROR: <?php echo esc_html( $e->getMessage() );?></p>
 		<?php
 		}
 		else
@@ -211,7 +211,7 @@ function pap_pmpro_wp_head()
 		if(current_user_can("manage_options"))
 		{
 		?>
-			<p>ERROR: <?php echo $e->getMessage();?></p>
+			<p>ERROR: <?php echo esc_html( $e->getMessage() );?></p>
 		<?php
 		}
 		else
@@ -253,7 +253,7 @@ function pap_pmpro_wp_head()
 				today.setTime( today.getTime() );
 				var expires = <?php echo intval($cookielength); ?> * 1000 * 60 * 60 * 24;
 				var expires_date = new Date( today.getTime() + (expires) );
-				document.cookie = 'pap_pmpro_affiliate=<?php echo $pap_pmpro_affiliate; ?>;path=/;expires=' + expires_date.toGMTString() + ';';		    
+				document.cookie = 'pap_pmpro_affiliate=' + encodeURIComponent( <?php echo wp_json_encode( $pap_pmpro_affiliate, JSON_HEX_TAG ); ?> ) + ';path=/;expires=' + expires_date.toGMTString() + ';';		    
 			</script>
 		<?php
 	}

@@ -152,13 +152,15 @@ function pap_pmpro_after_checkout($user_id, $morder = NULL)
 		return;
 
 	/*
-		Use the affiliate cookie if we have one. Otherwise, use the affiliate saved
-		to the order when it was added. (e.g. the checkout was completed by a gateway
-		webhook, or a returning member checked out without a cookie)
+		Use the affiliate saved to the order when it was added. At checkout, that is
+		the affiliate from the cookie. Only fall back to the cookie in the member's own
+		request, since an admin may complete a token order from their own browser.
 	*/
-	$affiliate = pap_pmpro_get_cookie_affiliate();
-	if(empty($affiliate) && !empty($morder->affiliate_id))
+	$affiliate = false;
+	if(!empty($morder->affiliate_id))
 		$affiliate = array('affiliate_id' => $morder->affiliate_id, 'affiliate_subid' => $morder->affiliate_subid);
+	elseif(get_current_user_id() == $morder->user_id)
+		$affiliate = pap_pmpro_get_cookie_affiliate();
 	if(empty($affiliate))
 		return;
 

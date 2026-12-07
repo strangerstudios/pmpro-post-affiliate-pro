@@ -85,7 +85,7 @@ function pap_pmpro_track_sale($total, $orderid, $affiliate_code = NULL, $campaig
     }
     $level = pmpro_getLevel($level_id);
 
-    $sale1->setProductID(sanitize_title(empty($level) ? "" : $level->name, "pmpro-level-" . $level_id));
+    $sale1->setProductID(sanitize_title(empty($level) ? "" : $level->name, "pmpro-level-" . intval($level_id)));
 	
 	if(!empty($affiliate_code))
 		$sale1->setAffiliateID($affiliate_code);
